@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: General check (sab HTML files)
+        run: |
+          for f in *.html; do
+            grep -q "</html>" "$f" || { echo "❌ $f adhoori hai"; exit 1; }
+            echo "✅ $f OK"
+          done
+
+      - name: Login check (agar login page hai)
+        run: |
+          if [ -f login.html ]; then
+            grep -q 'type="password"' login.html || { echo "❌ password box nahi"; exit 1; }
+            echo "✅ login OK"
+          fi
