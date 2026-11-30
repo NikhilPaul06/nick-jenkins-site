@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Nikhil Paul</title>
+</head>
+<body>
+  <h1>Login</h1>
+  <input id="user" placeholder="Username" />
+  <input id="pass" type="password" placeholder="Password" />
+  <button onclick="login()">Login</button>
+  <p id="msg"></p>
+  <script>
+    function login() {
+      const ok = user.value === "nick" && pass.value === "1234";
+      msg.textContent = ok ? "✅ Welcome Nick!" : "❌ Galat password";
+    }
+  </script>
+</body>
+</html>
