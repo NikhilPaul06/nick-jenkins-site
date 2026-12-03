@@ -79,6 +79,10 @@
       .navlinks a:nth-child(2) { display:none; }
       .wrap { width:min(100% - 28px, 1100px); }
     }
+    body.light { --bg:#f5f7ff; --text:#0b1020; --muted:#4a5672; --panel:rgba(0,0,0,.04); --line:rgba(0,0,0,.12); }
+body.light .tag { color:var(--text); }
+.theme-btn { background:none; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:6px 12px; cursor:pointer; font-size:1rem; }
+  
   </style>
 </head>
 <body>
@@ -90,6 +94,7 @@
         <a href="#focus">What I do</a>
         <a href="contact.html">Contact</a>
         <a href="login.html">Login</a>
+        <button class="theme-btn" id="themeBtn">🌙</button>
       </div>
     </nav>
   </header>
@@ -169,6 +174,13 @@
   <footer class="wrap">© <span id="year"></span> Nick. Made with curiosity and a little code.</footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    const btn = document.getElementById("themeBtn");
+if (localStorage.getItem("theme") === "light") { document.body.classList.add("light"); btn.textContent = "☀️"; }
+btn.onclick = () => {
+  const light = document.body.classList.toggle("light");
+  btn.textContent = light ? "☀️" : "🌙";
+  localStorage.setItem("theme", light ? "light" : "dark");
+};
   </script>
 </body>
 </html>
