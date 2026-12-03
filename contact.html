@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Get in touch with Nikhil Paul." />
+  <title>Contact | Nikhil Paul</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: rgba(255,255,255,.075); --text: #f4f7ff;
+      --muted: #aab5ce; --accent: #7c9cff; --accent2: #65e6c2;
+      --line: rgba(255,255,255,.13);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(circle at 15% 15%, rgba(83,111,255,.22), transparent 32rem),
+                  radial-gradient(circle at 85% 30%, rgba(57,220,183,.13), transparent 28rem), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { padding: 24px 0; }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-weight:800; letter-spacing:.08em; font-size:1.05rem; }
+    .brand span { color:var(--accent2); }
+    .navlinks { display:flex; gap:24px; color:var(--muted); font-size:.92rem; }
+    .navlinks a:hover, .back:hover { color:var(--text); }
+    main { padding: 55px 0 80px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--accent2); font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--accent2); box-shadow:0 0 18px var(--accent2); }
+    h1 { font-size:clamp(2.8rem, 7vw, 5rem); line-height:1; letter-spacing:-.06em; margin:18px 0; }
+    h1 span { background:linear-gradient(100deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .intro { max-width:620px; color:var(--muted); font-size:1.08rem; margin-bottom:35px; }
+    .layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:22px; align-items:start; }
+    .panel { padding:28px; border:1px solid var(--line); border-radius:22px; background:var(--panel); backdrop-filter:blur(12px); }
+    .panel h2 { margin:0 0 8px; font-size:1.35rem; }
+    .muted { color:var(--muted); }
+    .detail { padding:17px 0; border-bottom:1px solid var(--line); }
+    .detail:last-child { border-bottom:0; }
+    .detail strong { display:block; margin-bottom:4px; }
+    label { display:block; color:var(--muted); font-size:.9rem; margin:15px 0 7px; }
+    input, textarea {
+      width:100%; padding:13px 15px; color:var(--text); background:rgba(255,255,255,.05);
+      border:1px solid var(--line); border-radius:12px; outline:none; font:inherit;
+    }
+    textarea { min-height:145px; resize:vertical; }
+    input:focus, textarea:focus { border-color:var(--accent2); box-shadow:0 0 0 3px rgba(101,230,194,.14); }
+    .btn { display:inline-flex; justify-content:center; align-items:center; margin-top:20px; padding:13px 22px;
+      border:0; border-radius:999px; color:#08111d; font:inherit; font-weight:800; cursor:pointer;
+      background:linear-gradient(110deg,var(--accent),var(--accent2)); transition:.2s ease; }
+    .btn:hover { transform:translateY(-2px); }
+    #status { min-height:1.5em; color:var(--accent2); font-size:.9rem; }
+    footer { padding:30px 0; color:var(--muted); font-size:.85rem; text-align:center; }
+    @media(max-width:760px) { .layout { grid-template-columns:1fr; } .navlinks { gap:13px; } main { padding-top:35px; } }
+    @media(max-width:430px) { .wrap { width:calc(100% - 28px); } .navlinks a:nth-child(2) { display:none; } .panel { padding:22px; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html">NICK<span>.</span></a>
+      <div class="navlinks">
+        <a href="index.html#about">About</a>
+        <a href="index.html#focus">What I do</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Let's connect</div>
+    <h1>Let's start a<br><span>conversation.</span></h1>
+    <p class="intro">Have a question, an interesting idea, or want to talk about Cloud, DevOps, or technology? Send me a message.</p>
+    <div class="layout">
+      <aside class="panel">
+        <h2>Contact details</h2>
+        <p class="muted">Choose whichever way works best for you.</p>
+        <div class="detail"><strong>Email</strong><span class="muted">hello@example.com</span></div>
+        <div class="detail"><strong>Topics</strong><span class="muted">Cloud Engineering · DevOps · Azure · Docker</span></div>
+        <div class="detail"><strong>Location</strong><span class="muted">United Kingdom</span></div>
+        <p class="muted">Replace the sample email with your real email address before publishing.</p>
+      </aside>
+      <section class="panel">
+        <h2>Send a message</h2>
+        <p class="muted">Fill in the details below. Your email app will open with the message ready to send.</p>
+        <form id="contactForm">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Enter your name" required />
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" placeholder="What would you like to discuss?" required />
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+          <button class="btn" type="submit">Prepare email ↗</button>
+          <p id="status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">© <span id="year"></span> Nick. Made with curiosity and a little code.</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      document.getElementById('status').textContent = 'Opening your email application...';
+      window.location.href = `mailto:hello@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
