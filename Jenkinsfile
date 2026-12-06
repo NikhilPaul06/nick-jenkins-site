@@ -12,10 +12,16 @@ pipeline {
                 sh 'test -f index.html && echo "index.html mil gaya ✅"'
             }
         }
+
         stage('Deploy') {
+            when { branch 'main' }
             steps {
-                echo 'Yahan baad mein VM pe deploy karenge 🚀'
+                sshagent(['azure-vm']) {
+                    sh '''
+                      tar czf - --exclude=.git --exclude=Jenkinsfile . | \
+                      ssh -o StrictHostKeyChecking=no azureuser@172.198.51.7 \
+                      "sudo tar xzf - -C /var/www/html"
+                    '''
+                }
             }
         }
-    }
-}
