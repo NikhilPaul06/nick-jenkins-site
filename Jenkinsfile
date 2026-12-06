@@ -12,7 +12,6 @@ pipeline {
                 sh 'test -f index.html && echo "index.html mil gaya ✅"'
             }
         }
-
         stage('Deploy') {
             when { branch 'main' }
             steps {
@@ -25,3 +24,5 @@ pipeline {
                 }
             }
         }
+    }
+}
